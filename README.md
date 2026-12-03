@@ -20,7 +20,7 @@ Set `CLAUDE_SKILLS_DIR` to install somewhere else.
 | `focus` | Do only the one task asked, with the smallest change; manual only (`/focus`) |
 | `gpt-review` | Independent GPT code review, returned verbatim |
 | `herdr` | Work inside Herdr through `hc` and `herdr-app` |
-| `manager` | Run a queue of work through Herdr agents: plan, build, self-review and GPT review, fixes, merge; manual only (`/manager`) |
+| `manager` | Run a queue of work through Herdr agents: plan, build, self-review and GPT review, fixes, merge; reads the repo's `MANAGER.md`; manual only (`/manager`) |
 | `search-console` | Google Search Console: search traffic, URL inspection and sitemaps, for SEO and indexing debugging |
 | `rename-space` | Name Herdr spaces "[project] topic" from their agents' recent messages, through Claude Haiku; current space by default |
 | `promote-skill` | Move a project-local skill here, stripped of personal and project-specific details |

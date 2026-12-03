@@ -10,6 +10,6 @@ This is a read-only review: do not edit files, commit, or run destructive comman
 
 {{OUTPUT}}
 For each finding give: severity (critical / major / minor / nit), likelihood that a real user hits it (high / medium / low), file:line, what is wrong, a concrete failure scenario, and a suggested fix.
-During your final answer, Rate each issue you find from 1 to 10 on how often it would happen, and 1-10 on how bad it would be.
+Also rate each finding from 1 to 10 for how often it would happen, and from 1 to 10 for how bad it would be.
 Distinguish verified findings from uncertainty.
 End with anything you could not verify, each written as a concrete check the developer can run end to end (what to do, what to look for), since nobody else will run it.
