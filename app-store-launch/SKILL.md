@@ -116,11 +116,13 @@ Rules:
 
 Skip this phase if the app has no network access.
 
-- Errors only: no sessions, tracing, logs, hang tracking or personal data. Strip the user ID before send.
-- On by default, with a switch in Settings. Off in Debug, tests and media runs.
+- What the app sends is the project's call.
+  If the repo has privacy docs (an App Privacy answers file, a privacy policy, a privacy manifest), follow them and keep the code and the docs in step.
+  If it has none, ask the user, with this default as the recommendation: errors only, no sessions, tracing, logs, hang tracking or personal data, user ID stripped before send.
+- On by default, with a switch in Settings, unless the project's privacy docs say otherwise. Off in Debug, tests and media runs.
 - Server side: IP scrubbing, a data region the user picks, a fixed retention.
 - Debug symbol upload in the App Store script.
-- Privacy manifest and App Privacy answers: crash data, not linked to the user, not used for tracking.
+- Privacy manifest and App Privacy answers match what the code sends: each data type not linked to the user and not used for tracking.
 - Entitlements: outgoing network only (macOS `network.client`, never `network.server`).
 - Update the privacy page to say what is sent, where and for how long. The user approves the wording.
 
