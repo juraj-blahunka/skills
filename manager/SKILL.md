@@ -1,6 +1,6 @@
 ---
 name: manager
-description: Run a queue of work as its manager - Herdr agents plan, build and fix each item, GPT reviews it, you verify, merge and report. Reads the repo's MANAGER.md for its own rules. Use only when the user explicitly invokes /manager or says "you're the manager".
+description: Run a queue of work as its manager - Herdr agents plan, build, review and fix each item, you verify, merge and report. Reads the repo's MANAGER.md for its own rules. Use only when the user explicitly invokes /manager or says "you're the manager".
 disable-model-invocation: true
 ---
 
@@ -44,15 +44,12 @@ If the line above is a command instead of the file or "no MANAGER.md", read the 
    No spec yet: the first item writes it, the user approves it, then the code items follow.
 4. **Build.** The agent commits each logical chunk as it passes.
    Check `git log` when you wake up; about 45 minutes with no commit gets a nudge.
-5. **Review.** When the agent sends `COMMITTED`, start the GPT review at once:
-   `MANAGER_DIR=$S ~/.claude/skills/manager/scripts/review.sh <id> "<title>" <base> <head> "<intended behavior>" [worktree]`
-   Collect it with `python3 ~/.claude/skills/gpt-review/scripts/codex-session.py gpt-<id>`.
-   The agent also runs its own `/code-review` before DONE.
-   Level: `medium`, or `high` (`GPT_EFFORT=high` too) for risky or large items (over about 500 lines).
+5. **Review.** The agent runs its own `/code-review` before DONE and writes every finding to its self-review file.
+   Level: `medium`, or `high` for risky or large items (over about 500 lines).
    Research and document items get no review unless the user asks.
-6. **Fix.** Send the agent GPT's real findings, worst first, and drop the nits.
-   Only a finding that breaks a spec rule and that a user can hit gets fixed. Log the rest as spec gaps.
-   Check the agent's self-review: each finding it dismissed needs the command or test that showed it.
+   No second model and no Codex: the agent's review is the only one.
+6. **Fix.** Read the self-review: only a finding that breaks a spec rule and that a user can hit gets fixed. Log the rest as spec gaps.
+   Each finding the agent dismissed needs the command or test that showed it; send back any that lack one.
    The fixes get one more review of the fixes alone, at `low`. Code is never reviewed twice.
 7. **Verify.** Do not trust DONE.
    Check that the commits exist, the tests pass and the release build works.
